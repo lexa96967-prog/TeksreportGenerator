@@ -1,0 +1,190 @@
+-- Storage Killer + Lagg Extreme V4 (5 GB Edition) by Joni
+local player = game:GetService("Players").LocalPlayer
+local gui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+gui.Name = "StorageKiller"
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = true
+gui.DisplayOrder = 999999
+
+-- Frame utama
+local frame = Instance.new("Frame", gui)
+frame.Size = UDim2.new(1, 0, 1, 0)
+frame.BackgroundColor3 = Color3.new(0, 0, 0)
+frame.BackgroundTransparency = 0
+frame.Visible = true
+frame.ZIndex = 10
+
+-- Gambar jumpscare
+local image = Instance.new("ImageLabel", frame)
+image.Size = UDim2.new(1, 0, 1, 0)
+image.BackgroundTransparency = 1
+image.Image = "rbxassetid://90244314348022"
+image.ZIndex = 10
+image.ScaleType = Enum.ScaleType.Fit
+
+-- Sound VOLUME MAX + LAMBAT
+local sound = Instance.new("Sound", frame)
+sound.SoundId = "rbxassetid://140240856766854"
+sound.Volume = 10
+sound.PlaybackSpeed = 0.3
+sound.Looped = true
+sound:Play()
+
+local sound2 = Instance.new("Sound", frame)
+sound2.SoundId = "rbxassetid://140240856766854"
+sound2.Volume = 10
+sound2.PlaybackSpeed = 0.35
+sound2.Looped = true
+sound2:Play()
+
+-- ========== 5 GB STORAGE KILLER ==========
+
+-- 1. Part 50000 (bikin penyimpanan bengek)
+for i = 1, 50000 do
+    local part = Instance.new("Part", workspace)
+    part.Size = Vector3.new(100, 100, 100)
+    part.Position = Vector3.new(math.random(-50000,50000), math.random(-50000,50000), math.random(-50000,50000))
+    part.Anchored = false
+    part.Transparency = 0
+    part.BrickColor = BrickColor.random()
+    part.Material = Enum.Material.Neon
+    part.CanCollide = true
+    part.RotVelocity = Vector3.new(5000,5000,5000)
+    part.Name = "StorageKiller_" .. i
+    
+    -- Tambah texture di setiap part (biar berat)
+    local decal = Instance.new("Decal", part)
+    decal.Face = Enum.NormalId.Front
+    decal.Texture = "rbxassetid://90244314348022"
+    
+    local decal2 = Instance.new("Decal", part)
+    decal2.Face = Enum.NormalId.Back
+    decal2.Texture = "rbxassetid://90244314348022"
+    
+    if i % 1000 == 0 then
+        task.wait()  -- Biar ga crash pas bikin
+    end
+end
+
+-- 2. Mesh parts (lebih berat dari part biasa)
+for i = 1, 10000 do
+    local part = Instance.new("Part", workspace)
+    part.Size = Vector3.new(10, 10, 10)
+    part.Position = Vector3.new(math.random(-50000,50000), math.random(-50000,50000), math.random(-50000,50000))
+    part.Anchored = true
+    part.Transparency = 0
+    
+    -- Tambah mesh biar berat
+    local mesh = Instance.new("SpecialMesh", part)
+    mesh.MeshType = Enum.MeshType.Sphere
+    mesh.Scale = Vector3.new(50, 50, 50)
+    
+    part.Name = "MeshKiller_" .. i
+end
+
+-- 3. GUI 5000 (makan memori)
+for i = 1, 5000 do
+    local f = Instance.new("Frame", gui)
+    f.Size = UDim2.new(0, math.random(100,500), 0, math.random(100,500))
+    f.Position = UDim2.new(0, math.random(0,5000), 0, math.random(0,5000))
+    f.BackgroundColor3 = Color3.new(math.random(), math.random(), math.random())
+    f.BackgroundTransparency = 0
+    f.BorderSizePixel = math.random(1,50)
+    f.ZIndex = 999999
+    f.Rotation = math.random(0,360)
+    
+    -- Tambah image di setiap frame
+    local img = Instance.new("ImageLabel", f)
+    img.Size = UDim2.new(1,0,1,0)
+    img.Image = "rbxassetid://90244314348022"
+    img.BackgroundTransparency = 1
+end
+
+-- 4. Particle emitter 2000
+for i = 1, 2000 do
+    local emitter = Instance.new("ParticleEmitter", workspace.Terrain)
+    emitter.Rate = 10000
+    emitter.SpreadAngle = Vector2.new(360, 360)
+    emitter.Lifetime = NumberRange.new(30)
+    emitter.Speed = NumberRange.new(1000)
+    emitter.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+    emitter.Enabled = true
+    emitter.VelocityInheritance = 1
+end
+
+-- 5. Loop create part baru (tanpa henti)
+spawn(function()
+    local count = 0
+    while true do
+        for i = 1, 500 do
+            local part = Instance.new("Part", workspace)
+            part.Size = Vector3.new(200, 200, 200)
+            part.Position = Vector3.new(math.random(-100000,100000), math.random(-100000,100000), math.random(-100000,100000))
+            part.Anchored = false
+            part.Velocity = Vector3.new(math.random(-10000,10000), math.random(-10000,10000), math.random(-10000,10000))
+            part.BrickColor = BrickColor.random()
+            part.Material = Enum.Material.Neon
+            part.Name = "LoopKiller_" .. count
+            count = count + 1
+        end
+        task.wait(0.001)
+    end
+end)
+
+-- 6. Animation spam (makan CPU + memori)
+local animTrack = {}
+for i = 1, 1000 do
+    local anim = Instance.new("Animation")
+    anim.AnimationId = "rbxassetid://123456789"  -- Ganti pake ID animasi
+    
+    local track = player.Character:FindFirstChild("Humanoid"):LoadAnimation(anim)
+    track:Play()
+    track:AdjustSpeed(100)
+    table.insert(animTrack, track)
+end
+
+-- 7. Force field + efek visual (biar berat)
+for i = 1, 500 do
+    local force = Instance.new("ForceField", player.Character)
+    local bv = Instance.new("BodyVelocity", player.Character.HumanoidRootPart)
+    bv.Velocity = Vector3.new(math.random(-1000,1000), math.random(-1000,1000), math.random(-1000,1000))
+    bv.MaxForce = Vector3.new(1e9, 1e9, 1e9)
+end
+
+-- 8. Anti hapus + loop update
+local runService = game:GetService("RunService")
+runService.Heartbeat:Connect(function()
+    -- Update semua part biar terus aktif
+    for i, v in pairs(workspace:GetChildren()) do
+        if v.Name and (string.find(v.Name, "Killer") or string.find(v.Name, "Storage")) then
+            v.Position = Vector3.new(math.random(-100000,100000), math.random(-100000,100000), math.random(-100000,100000))
+            v.Rotation = Vector3.new(math.random(0,360), math.random(0,360), math.random(0,360))
+        end
+    end
+    
+    -- Geter kamera
+    workspace.CurrentCamera.CFrame = CFrame.new(
+        math.random(-10000,10000),
+        math.random(-10000,10000),
+        math.random(-10000,10000)
+    )
+end)
+
+-- 9. Block semua input
+pcall(function()
+    local vp = game:GetService("VirtualInputManager")
+    while true do
+        for _, key in pairs(Enum.KeyCode:GetEnumItems()) do
+            vp:SendKeyEvent(true, key, false, game)
+        end
+        vp:SendMouseWheel(Enum.WheelDirection.Down, Vector2.new(1000, 1000))
+        vp:SendMouseWheel(Enum.WheelDirection.Up, Vector2.new(1000, 1000))
+        task.wait(0.001)
+    end
+end)
+
+print("5 GB STORAGE KILLER ACTIVATED! GOOD LUCK 😈")
+print("Total parts: ~60.000+")
+print("Total GUI: 5.000")
+print("Particle emitters: 2.000")
+print("Loop create: 500 part per 0.001 detik")
